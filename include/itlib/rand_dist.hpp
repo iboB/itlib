@@ -271,14 +271,16 @@ struct fast_uniform_real_distribution {
 
     using result_type = F;
 
+    // note: safe_scale uses std::nextafter (constexpr since C++23) and std::fma (constexpr since C++26)
+    // so in a standard-conforming implementation the constructor can be evaluated at compile time
+    // only from C++26 (though some compilers, like gcc, allow it earlier as an extension)
     constexpr fast_uniform_real_distribution(F min = F(0), F max = F(1)) noexcept
         : m_min(min)
-        , m_max(max)
-        , m_scale(max - min)
+        , m_scale(safe_scale(min, max))
     {}
     constexpr F min() const noexcept { return m_min; }
     constexpr F scale() const noexcept { return m_scale; }
-    constexpr F max() const noexcept { return m_max; }
+    constexpr F max() const noexcept { return m_min + m_scale; }
 
     // draws from [0, 1)
     template <typename R>
@@ -310,6 +312,31 @@ struct fast_uniform_real_distribution {
         }
     }
 
+    // the largest value draw_01 can return: 1 - 2^-digits
+    static constexpr F max_01 = F(1) - std::numeric_limits<F>::epsilon() / 2;
+
+    // returns the largest scale s <= max - min, for which min + s * max_01 < max
+    // since fp rounding is monotonic, this guarantees that min + s * draw_01(rng) < max for all draws,
+    // so operator() needs no per-draw clamping
+    constexpr static F safe_scale(F min, F max) {
+        F s = max - min;
+        if (!scale_reaches_max(min, max, s)) return s;
+
+        // when min is big relative to the scale, an ulp of max is many ulps of the scale
+        // so start from the scale which lands on the value just below max
+        // in practice this needs at most one more step
+        s = std::nextafter(max, min) - min;
+        while (s > 0 && scale_reaches_max(min, max, s)) {
+            s = std::nextafter(s, F(0));
+        }
+        return s;
+    }
+
+    constexpr static bool scale_reaches_max(F min, F max, F s) {
+        // the compiler is allowed to contract min + s * x into an fma, so check both
+        return min + s * max_01 >= max || std::fma(s, max_01, min) >= max;
+    }
+
     constexpr static F clamp_below_max(F v, F min, F max) {
         // we want to return a value in [min, max)
         // min + scale * draw_01(rng) can be equal to max due to floating point rounding
@@ -319,6 +346,8 @@ struct fast_uniform_real_distribution {
         return std::nextafter(max, min);
     }
 
+    // here we can't precompute a safe scale, so we clamp the result
+    // this is slightly slower than operator()
     template <typename R>
     constexpr static F draw(F min, F max, R& rng) {
         // see comment below about fma
@@ -333,12 +362,12 @@ struct fast_uniform_real_distribution {
         // unfortunately it's slower than simple multiply+add on most hardware
         // std::uniform_real_distribution uses multiply+add as well
         // we want to be fast, so we do it as well
-        return clamp_below_max(m_min + m_scale * draw_01(rng), m_min, m_max);
+        // m_scale is a safe scale (see safe_scale), so this is guaranteed to be < max
+        return m_min + m_scale * draw_01(rng);
     }
 
 private:
     const F m_min;
-    const F m_max;
     const F m_scale;
 };
 
