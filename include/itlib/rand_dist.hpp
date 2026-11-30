@@ -1,4 +1,4 @@
-// itlib-rand_dist v1.00 alpha
+// itlib-rand_dist v1.01
 //
 // Alternative random distributions compatible with std::random
 //
@@ -28,6 +28,10 @@
 //
 //                  VERSION HISTORY
 //
+//  1.01 (2026-11-30) * Prevent fast_uniform_real_distribution from returning
+//                      max() due to floating point rounding
+//                    * Fix potential denominator overflow in 80-bit long
+//                      double precision in fast_uniform_real_distribution
 //  1.00 (2025-10-31) Initial release
 //
 //
@@ -269,11 +273,12 @@ struct fast_uniform_real_distribution {
 
     constexpr fast_uniform_real_distribution(F min = F(0), F max = F(1)) noexcept
         : m_min(min)
+        , m_max(max)
         , m_scale(max - min)
     {}
     constexpr F min() const noexcept { return m_min; }
     constexpr F scale() const noexcept { return m_scale; }
-    constexpr F max() const noexcept { return m_min + m_scale; }
+    constexpr F max() const noexcept { return m_max; }
 
     // draws from [0, 1)
     template <typename R>
@@ -296,7 +301,7 @@ struct fast_uniform_real_distribution {
             // every single one does a `call ldexp[f]`!
             // at best they would do value * exp2[f](-digits) which is literally the same as below
             // well, not literally, as exp2 only gets an overload with C++23, but still...
-            return F(random_value) / F(max_int + 1);
+            return F(random_value) / (F(max_int) + F(1));
         }
         else {
             // "stretching" to rng_range
@@ -305,11 +310,20 @@ struct fast_uniform_real_distribution {
         }
     }
 
+    constexpr static F clamp_below_max(F v, F min, F max) {
+        // we want to return a value in [min, max)
+        // min + scale * draw_01(rng) can be equal to max due to floating point rounding
+        if (v < max) {
+            return v;
+        }
+        return std::nextafter(max, min);
+    }
+
     template <typename R>
     constexpr static F draw(F min, F max, R& rng) {
         // see comment below about fma
         //return std::fma(max - min, draw_01(rng), min);
-        return min + (max - min) * draw_01(rng);
+        return clamp_below_max(min + (max - min) * draw_01(rng), min, max);
     }
 
     template <typename R>
@@ -319,11 +333,12 @@ struct fast_uniform_real_distribution {
         // unfortunately it's slower than simple multiply+add on most hardware
         // std::uniform_real_distribution uses multiply+add as well
         // we want to be fast, so we do it as well
-        return m_min + m_scale * draw_01(rng);
+        return clamp_below_max(m_min + m_scale * draw_01(rng), m_min, m_max);
     }
 
 private:
     const F m_min;
+    const F m_max;
     const F m_scale;
 };
 

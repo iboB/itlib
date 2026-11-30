@@ -176,20 +176,54 @@ TEST_CASE("uniform_int_distribution") {
 
 TEST_CASE("fast_uniform_real_distribution") {
     SUBCASE("bigger rng range") {
-        itlib::fast_uniform_real_distribution<float> dist;
         q_test_rng<uint32_t> rng{
             0u,
             1u << 24,
             (1u << 24) - 1, // almost 1
             1u << 23,
         };
-        CHECK(dist(rng) == 0.0f);
-        CHECK(dist(rng) == 0.0f);
 
-        auto f = dist(rng);
-        CHECK(f > 0.999999f);
-        CHECK(f < 1);
-        CHECK(dist(rng) == 0.5);
+        using dist = itlib::fast_uniform_real_distribution<float>;
+
+        SUBCASE("draw01") {
+            CHECK(dist::draw_01(rng) == 0.0f);
+            CHECK(dist::draw_01(rng) == 0.0f);
+
+            auto f = dist::draw_01(rng);
+            CHECK(f > 0.999999f);
+            CHECK(f < 1);
+            CHECK(dist::draw_01(rng) == 0.5f);
+        }
+        SUBCASE("default") {
+            dist d;
+
+            CHECK(d(rng) == 0.0f);
+            CHECK(d(rng) == 0.0f);
+
+            auto f = d(rng);
+            CHECK(f > 0.999999f);
+            CHECK(f < 1);
+            CHECK(d(rng) == 0.5f);
+        }
+        SUBCASE("draw 1-2") {
+            CHECK(dist::draw(1, 2, rng) == 1.0f);
+            CHECK(dist::draw(1, 2, rng) == 1.0f);
+
+            auto f = dist::draw(1, 2, rng);
+            CHECK(f > 1.999999f);
+            CHECK(f < 2);
+            CHECK(dist::draw(1, 2, rng) == 1.5f);
+        }
+        SUBCASE("1-2") {
+            dist d(1, 2);
+            CHECK(d(rng) == 1.0f);
+            CHECK(d(rng) == 1.0f);
+
+            auto f = d(rng);
+            CHECK(f > 1.999999f);
+            CHECK(f < 2);
+            CHECK(d(rng) == 1.5f);
+        }
     }
     SUBCASE("smaller rng range") {
         using dist = itlib::fast_uniform_real_distribution<double>;
