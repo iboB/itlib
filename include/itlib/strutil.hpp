@@ -28,6 +28,7 @@
 //
 //                  VERSION HISTORY
 //
+//  1.02 (2026-12-12) Added contains overloads
 //  1.01 (2022-03-04) Fixed potential UB in make_string_view.
 //                    Added missing noexcept
 //  1.00 (2022-03-03) Initial release
@@ -50,11 +51,23 @@
 //   Checks if the string view ends with the given suffix
 //   Obsolete with C++20
 //
+// * bool contains(std::string_view str, std::string_view part)
+//   Checks if the string view contains the given substring
+//   Obsolete with C++23
+//
+// * bool contains(std::string_view str, char ch)
+//   Checks if the string view contains the given character
+//   Obsolete with C++23
+//
 // * std::string_view remove_prefix_all(std::string_view str, std::string_view prefix)
 //   Removes prefix while string starts with prefix
 //
 // * std::string_view remove_suffix_all(std::string_view str, std::string_view suffix)
 //   Removes suffix while string ends with suffix
+//
+//  * std::string_view trim(std::string_view str)
+//   Returns a view with ASCII whitespace removed from both ends.
+//   Does not allocate or modify the input.
 //
 //                  TESTS
 //
@@ -91,6 +104,16 @@ inline bool ends_with(std::string_view str, std::string_view suffix) noexcept
     return str.size() >= suffix.size() && 0 == str.compare(str.size() - suffix.size(), suffix.size(), suffix);
 }
 
+inline bool contains(std::string_view str, std::string_view part) noexcept
+{
+    return str.find(part) != std::string_view::npos;
+}
+
+inline bool contains(std::string_view str, char ch) noexcept
+{
+    return str.find(ch) != std::string_view::npos;
+}
+
 inline std::string_view remove_prefix_all(std::string_view str, std::string_view prefix) noexcept
 {
     if (prefix.empty()) return str;
@@ -103,6 +126,23 @@ inline std::string_view remove_suffix_all(std::string_view str, std::string_view
     if (suffix.empty()) return str;
     while (ends_with(str, suffix)) str.remove_suffix(suffix.size());
     return str;
+}
+
+inline std::string_view trim(std::string_view str) noexcept
+{
+    auto is_space = [](char c) {
+            return c == ' ' || (c >= '\t' && c <= '\r');
+    };
+
+    std::size_t first = 0;
+    std::size_t last = str.size();
+
+    while (first < last && is_space(str[first]))
+        ++first;
+    while (last > first && is_space(str[last - 1]))
+        --last;
+
+    return str.substr(first, last - first);
 }
 
 }

@@ -1,0 +1,715 @@
+# Optional HelpMake build for itlib. The library itself is header-only.
+# Each regular CMake unit-test source gets its own Test config and executable.
+# CMake build-failure tests and the picobench benchmark are not included.
+
+Compiler: g++
+Version: -std=c++20
+Kind: executable
+win: Output: .\build\HelpMake\tests\default-itlib-test
+!win: Output: ./build/HelpMake/tests/default-itlib-test
+
+InputFiles {
+    test/doctest_main.cpp
+    test/t-itlib-20.cpp
+}
+
+Includes {
+    include
+}
+
+Flags {
+    -DDOCTEST_CONFIG_USE_STD_HEADERS=1
+    -Wall
+    -Wextra
+    -Wno-type-limits
+}
+
+Depends: doctest, doctest-util
+
+Dependency: doctest {
+    Git: https://github.com/iboB/doctest-lib.git
+    Tag: v2.4.11
+    Include: .
+}
+
+Dependency: doctest-util {
+    Git: https://github.com/iboB/doctest-util.git
+    Tag: v0.1.4
+    Include: code
+}
+
+# CMake target: itlib-test-any-11
+Config: test-any-11 {
+    Test: true
+    Run: true
+    Version: -std=c++11
+    win: Output: .\build\HelpMake\tests\test-any-11
+    !win: Output: ./build/HelpMake/tests/test-any-11
+    InputFiles {
+        test/doctest_main.cpp
+        test/t-any-11.cpp
+    }
+}
+
+# CMake target: itlib-test-atomic-11
+Config: test-atomic-11 {
+    Test: true
+    Run: true
+    Version: -std=c++11
+    win: Output: .\build\HelpMake\tests\test-atomic-11
+    !win: Output: ./build/HelpMake/tests/test-atomic-11
+    InputFiles {
+        test/doctest_main.cpp
+        test/t-atomic-11.cpp
+    }
+}
+
+# CMake target: itlib-test-atomic_shared_ptr_storage-11
+Config: test-atomic_shared_ptr_storage-11 {
+    Test: true
+    Run: true
+    Version: -std=c++11
+    win: Output: .\build\HelpMake\tests\test-atomic_shared_ptr_storage-11
+    !win: Output: ./build/HelpMake/tests/test-atomic_shared_ptr_storage-11
+    InputFiles {
+        test/doctest_main.cpp
+        test/t-atomic_shared_ptr_storage-11.cpp
+    }
+}
+
+# CMake target: itlib-test-data_mutex-11
+Config: test-data_mutex-11 {
+    Test: true
+    Run: true
+    Version: -std=c++11
+    win: Output: .\build\HelpMake\tests\test-data_mutex-11
+    !win: Output: ./build/HelpMake/tests/test-data_mutex-11
+    InputFiles {
+        test/doctest_main.cpp
+        test/t-data_mutex-11.cpp
+    }
+}
+
+# CMake target: itlib-test-dynamic_bitset-11
+Config: test-dynamic_bitset-11 {
+    Test: true
+    Run: true
+    Version: -std=c++11
+    win: Output: .\build\HelpMake\tests\test-dynamic_bitset-11
+    !win: Output: ./build/HelpMake/tests/test-dynamic_bitset-11
+    InputFiles {
+        test/doctest_main.cpp
+        test/t-dynamic_bitset-11.cpp
+    }
+}
+
+# CMake target: itlib-test-expected-11
+Config: test-expected-11 {
+    Test: true
+    Run: true
+    Version: -std=c++11
+    win: Output: .\build\HelpMake\tests\test-expected-11
+    !win: Output: ./build/HelpMake/tests/test-expected-11
+    InputFiles {
+        test/doctest_main.cpp
+        test/t-expected-11.cpp
+    }
+}
+
+# CMake target: itlib-test-flat_map-11
+Config: test-flat_map-11 {
+    Test: true
+    Run: true
+    Version: -std=c++11
+    win: Output: .\build\HelpMake\tests\test-flat_map-11
+    !win: Output: ./build/HelpMake/tests/test-flat_map-11
+    InputFiles {
+        test/doctest_main.cpp
+        test/t-flat_map-11.cpp
+    }
+}
+
+# CMake target: itlib-test-flat_set-11
+Config: test-flat_set-11 {
+    Test: true
+    Run: true
+    Version: -std=c++11
+    win: Output: .\build\HelpMake\tests\test-flat_set-11
+    !win: Output: ./build/HelpMake/tests/test-flat_set-11
+    InputFiles {
+        test/doctest_main.cpp
+        test/t-flat_set-11.cpp
+    }
+}
+
+# CMake target: itlib-test-func_ptr-11
+Config: test-func_ptr-11 {
+    Test: true
+    Run: true
+    Version: -std=c++11
+    win: Output: .\build\HelpMake\tests\test-func_ptr-11
+    !win: Output: ./build/HelpMake/tests/test-func_ptr-11
+    InputFiles {
+        test/doctest_main.cpp
+        test/t-func_ptr-11.cpp
+    }
+}
+
+# CMake target: itlib-test-itlib-11
+Config: test-itlib-11 {
+    Test: true
+    Run: true
+    Version: -std=c++11
+    win: Output: .\build\HelpMake\tests\test-itlib-11
+    !win: Output: ./build/HelpMake/tests/test-itlib-11
+    InputFiles {
+        test/doctest_main.cpp
+        test/t-itlib-11.cpp
+    }
+}
+
+# CMake target: itlib-test-make_ptr-11
+Config: test-make_ptr-11 {
+    Test: true
+    Run: true
+    Version: -std=c++11
+    win: Output: .\build\HelpMake\tests\test-make_ptr-11
+    !win: Output: ./build/HelpMake/tests/test-make_ptr-11
+    InputFiles {
+        test/doctest_main.cpp
+        test/t-make_ptr-11.cpp
+    }
+}
+
+# CMake target: itlib-test-mem_streambuf-11
+Config: test-mem_streambuf-11 {
+    Test: true
+    Run: true
+    Version: -std=c++11
+    win: Output: .\build\HelpMake\tests\test-mem_streambuf-11
+    !win: Output: ./build/HelpMake/tests/test-mem_streambuf-11
+    InputFiles {
+        test/doctest_main.cpp
+        test/t-mem_streambuf-11.cpp
+    }
+}
+
+# CMake target: itlib-test-memory_view-11
+Config: test-memory_view-11 {
+    Test: true
+    Run: true
+    Version: -std=c++11
+    win: Output: .\build\HelpMake\tests\test-memory_view-11
+    !win: Output: ./build/HelpMake/tests/test-memory_view-11
+    InputFiles {
+        test/doctest_main.cpp
+        test/t-memory_view-11.cpp
+    }
+}
+
+# CMake target: itlib-test-mutex-11
+Config: test-mutex-11 {
+    Test: true
+    Run: true
+    Version: -std=c++11
+    win: Output: .\build\HelpMake\tests\test-mutex-11
+    !win: Output: ./build/HelpMake/tests/test-mutex-11
+    InputFiles {
+        test/doctest_main.cpp
+        test/t-mutex-11.cpp
+    }
+}
+
+# CMake target: itlib-test-pod_vector-11
+Config: test-pod_vector-11 {
+    Test: true
+    Run: true
+    Version: -std=c++11
+    win: Output: .\build\HelpMake\tests\test-pod_vector-11
+    !win: Output: ./build/HelpMake/tests/test-pod_vector-11
+    InputFiles {
+        test/doctest_main.cpp
+        test/t-pod_vector-11.cpp
+    }
+}
+
+# CMake target: itlib-test-poly_span-11
+Config: test-poly_span-11 {
+    Test: true
+    Run: true
+    Version: -std=c++11
+    win: Output: .\build\HelpMake\tests\test-poly_span-11
+    !win: Output: ./build/HelpMake/tests/test-poly_span-11
+    InputFiles {
+        test/doctest_main.cpp
+        test/t-poly_span-11.cpp
+    }
+}
+
+# CMake target: itlib-test-qalgorithm-11
+Config: test-qalgorithm-11 {
+    Test: true
+    Run: true
+    Version: -std=c++11
+    win: Output: .\build\HelpMake\tests\test-qalgorithm-11
+    !win: Output: ./build/HelpMake/tests/test-qalgorithm-11
+    InputFiles {
+        test/doctest_main.cpp
+        test/t-qalgorithm-11.cpp
+    }
+}
+
+# CMake target: itlib-test-ref_ptr-11
+Config: test-ref_ptr-11 {
+    Test: true
+    Run: true
+    Version: -std=c++11
+    win: Output: .\build\HelpMake\tests\test-ref_ptr-11
+    !win: Output: ./build/HelpMake/tests/test-ref_ptr-11
+    InputFiles {
+        test/doctest_main.cpp
+        test/t-ref_ptr-11.cpp
+    }
+}
+
+# CMake target: itlib-test-rstream-11
+Config: test-rstream-11 {
+    Test: true
+    Run: true
+    Version: -std=c++11
+    win: Output: .\build\HelpMake\tests\test-rstream-11
+    !win: Output: ./build/HelpMake/tests/test-rstream-11
+    InputFiles {
+        test/doctest_main.cpp
+        test/t-rstream-11.cpp
+    }
+}
+
+# CMake target: itlib-test-sentry-11
+Config: test-sentry-11 {
+    Test: true
+    Run: true
+    Version: -std=c++11
+    win: Output: .\build\HelpMake\tests\test-sentry-11
+    !win: Output: ./build/HelpMake/tests/test-sentry-11
+    InputFiles {
+        test/doctest_main.cpp
+        test/t-sentry-11.cpp
+    }
+}
+
+# CMake target: itlib-test-shared_from-11
+Config: test-shared_from-11 {
+    Test: true
+    Run: true
+    Version: -std=c++11
+    win: Output: .\build\HelpMake\tests\test-shared_from-11
+    !win: Output: ./build/HelpMake/tests/test-shared_from-11
+    InputFiles {
+        test/doctest_main.cpp
+        test/t-shared_from-11.cpp
+    }
+}
+
+# CMake target: itlib-test-shared_func-11
+Config: test-shared_func-11 {
+    Test: true
+    Run: true
+    Version: -std=c++11
+    win: Output: .\build\HelpMake\tests\test-shared_func-11
+    !win: Output: ./build/HelpMake/tests/test-shared_func-11
+    InputFiles {
+        test/doctest_main.cpp
+        test/t-shared_func-11.cpp
+    }
+}
+
+# CMake target: itlib-test-small_vector-11
+Config: test-small_vector-11 {
+    Test: true
+    Run: true
+    Version: -std=c++11
+    win: Output: .\build\HelpMake\tests\test-small_vector-11
+    !win: Output: ./build/HelpMake/tests/test-small_vector-11
+    InputFiles {
+        test/doctest_main.cpp
+        test/t-small_vector-11.cpp
+    }
+}
+
+# CMake target: itlib-test-span-11
+Config: test-span-11 {
+    Test: true
+    Run: true
+    Version: -std=c++11
+    win: Output: .\build\HelpMake\tests\test-span-11
+    !win: Output: ./build/HelpMake/tests/test-span-11
+    InputFiles {
+        test/doctest_main.cpp
+        test/t-span-11.cpp
+    }
+}
+
+# CMake target: itlib-test-static_vector-11
+Config: test-static_vector-11 {
+    Test: true
+    Run: true
+    Version: -std=c++11
+    win: Output: .\build\HelpMake\tests\test-static_vector-11
+    !win: Output: ./build/HelpMake/tests/test-static_vector-11
+    InputFiles {
+        test/doctest_main.cpp
+        test/t-static_vector-11.cpp
+    }
+}
+
+# CMake target: itlib-test-stride_span-11
+Config: test-stride_span-11 {
+    Test: true
+    Run: true
+    Version: -std=c++11
+    win: Output: .\build\HelpMake\tests\test-stride_span-11
+    !win: Output: ./build/HelpMake/tests/test-stride_span-11
+    InputFiles {
+        test/doctest_main.cpp
+        test/t-stride_span-11.cpp
+    }
+}
+
+# CMake target: itlib-test-throw_ex-11
+Config: test-throw_ex-11 {
+    Test: true
+    Run: true
+    Version: -std=c++11
+    win: Output: .\build\HelpMake\tests\test-throw_ex-11
+    !win: Output: ./build/HelpMake/tests/test-throw_ex-11
+    InputFiles {
+        test/doctest_main.cpp
+        test/t-throw_ex-11.cpp
+    }
+}
+
+# CMake target: itlib-test-time_t-11
+Config: test-time_t-11 {
+    Test: true
+    Run: true
+    Version: -std=c++11
+    win: Output: .\build\HelpMake\tests\test-time_t-11
+    !win: Output: ./build/HelpMake/tests/test-time_t-11
+    InputFiles {
+        test/doctest_main.cpp
+        test/t-time_t-11.cpp
+    }
+}
+
+# CMake target: itlib-test-type_traits-11
+Config: test-type_traits-11 {
+    Test: true
+    Run: true
+    Version: -std=c++11
+    win: Output: .\build\HelpMake\tests\test-type_traits-11
+    !win: Output: ./build/HelpMake/tests/test-type_traits-11
+    InputFiles {
+        test/doctest_main.cpp
+        test/t-type_traits-11.cpp
+    }
+}
+
+# CMake target: itlib-test-ufunction-11
+Config: test-ufunction-11 {
+    Test: true
+    Run: true
+    Version: -std=c++11
+    win: Output: .\build\HelpMake\tests\test-ufunction-11
+    !win: Output: ./build/HelpMake/tests/test-ufunction-11
+    InputFiles {
+        test/doctest_main.cpp
+        test/t-ufunction-11.cpp
+    }
+}
+
+# CMake target: itlib-test-utility-11
+Config: test-utility-11 {
+    Test: true
+    Run: true
+    Version: -std=c++11
+    win: Output: .\build\HelpMake\tests\test-utility-11
+    !win: Output: ./build/HelpMake/tests/test-utility-11
+    InputFiles {
+        test/doctest_main.cpp
+        test/t-utility-11.cpp
+    }
+}
+
+# CMake target: itlib-test-itlib-14
+Config: test-itlib-14 {
+    Test: true
+    Run: true
+    Version: -std=c++14
+    win: Output: .\build\HelpMake\tests\test-itlib-14
+    !win: Output: ./build/HelpMake/tests/test-itlib-14
+    InputFiles {
+        test/doctest_main.cpp
+        test/t-itlib-14.cpp
+    }
+}
+
+# CMake target: itlib-test-ufunction-14
+Config: test-ufunction-14 {
+    Test: true
+    Run: true
+    Version: -std=c++14
+    win: Output: .\build\HelpMake\tests\test-ufunction-14
+    !win: Output: ./build/HelpMake/tests/test-ufunction-14
+    InputFiles {
+        test/doctest_main.cpp
+        test/t-ufunction-14.cpp
+    }
+}
+
+# CMake target: itlib-test-any-17
+Config: test-any-17 {
+    Test: true
+    Run: true
+    Version: -std=c++17
+    win: Output: .\build\HelpMake\tests\test-any-17
+    !win: Output: ./build/HelpMake/tests/test-any-17
+    InputFiles {
+        test/doctest_main.cpp
+        test/t-any-17.cpp
+    }
+}
+
+# CMake target: itlib-test-data_mutex-17
+Config: test-data_mutex-17 {
+    Test: true
+    Run: true
+    Version: -std=c++17
+    win: Output: .\build\HelpMake\tests\test-data_mutex-17
+    !win: Output: ./build/HelpMake/tests/test-data_mutex-17
+    InputFiles {
+        test/doctest_main.cpp
+        test/t-data_mutex-17.cpp
+    }
+}
+
+# CMake target: itlib-test-flat_map-17
+Config: test-flat_map-17 {
+    Test: true
+    Run: true
+    Version: -std=c++17
+    win: Output: .\build\HelpMake\tests\test-flat_map-17
+    !win: Output: ./build/HelpMake/tests/test-flat_map-17
+    InputFiles {
+        test/doctest_main.cpp
+        test/t-flat_map-17.cpp
+    }
+}
+
+# CMake target: itlib-test-itlib-17
+Config: test-itlib-17 {
+    Test: true
+    Run: true
+    Version: -std=c++17
+    win: Output: .\build\HelpMake\tests\test-itlib-17
+    !win: Output: ./build/HelpMake/tests/test-itlib-17
+    InputFiles {
+        test/doctest_main.cpp
+        test/t-itlib-17.cpp
+    }
+}
+
+# CMake target: itlib-test-pmr_allocator-17
+Config: test-pmr_allocator-17 {
+    Test: true
+    Run: true
+    Version: -std=c++17
+    win: Output: .\build\HelpMake\tests\test-pmr_allocator-17
+    !win: Output: ./build/HelpMake/tests/test-pmr_allocator-17
+    InputFiles {
+        test/doctest_main.cpp
+        test/t-pmr_allocator-17.cpp
+    }
+}
+
+# CMake target: itlib-test-rand_dist-17
+Config: test-rand_dist-17 {
+    Test: true
+    Run: true
+    Version: -std=c++17
+    win: Output: .\build\HelpMake\tests\test-rand_dist-17
+    !win: Output: ./build/HelpMake/tests/test-rand_dist-17
+    InputFiles {
+        test/doctest_main.cpp
+        test/t-rand_dist-17.cpp
+    }
+}
+
+# CMake target: itlib-test-sentry-17
+Config: test-sentry-17 {
+    Test: true
+    Run: true
+    Version: -std=c++17
+    win: Output: .\build\HelpMake\tests\test-sentry-17
+    !win: Output: ./build/HelpMake/tests/test-sentry-17
+    InputFiles {
+        test/doctest_main.cpp
+        test/t-sentry-17.cpp
+    }
+}
+
+# CMake target: itlib-test-span-17
+Config: test-span-17 {
+    Test: true
+    Run: true
+    Version: -std=c++17
+    win: Output: .\build\HelpMake\tests\test-span-17
+    !win: Output: ./build/HelpMake/tests/test-span-17
+    InputFiles {
+        test/doctest_main.cpp
+        test/t-span-17.cpp
+    }
+}
+
+# CMake target: itlib-test-strutil-17
+Config: test-strutil-17 {
+    Test: true
+    Run: true
+    Version: -std=c++17
+    win: Output: .\build\HelpMake\tests\test-strutil-17
+    !win: Output: ./build/HelpMake/tests/test-strutil-17
+    InputFiles {
+        test/doctest_main.cpp
+        test/t-strutil-17.cpp
+    }
+}
+
+# CMake target: itlib-test-type_traits-17
+Config: test-type_traits-17 {
+    Test: true
+    Run: true
+    Version: -std=c++17
+    win: Output: .\build\HelpMake\tests\test-type_traits-17
+    !win: Output: ./build/HelpMake/tests/test-type_traits-17
+    InputFiles {
+        test/doctest_main.cpp
+        test/t-type_traits-17.cpp
+    }
+}
+
+# CMake target: itlib-test-utility-17
+Config: test-utility-17 {
+    Test: true
+    Run: true
+    Version: -std=c++17
+    win: Output: .\build\HelpMake\tests\test-utility-17
+    !win: Output: ./build/HelpMake/tests/test-utility-17
+    InputFiles {
+        test/doctest_main.cpp
+        test/t-utility-17.cpp
+    }
+}
+
+# CMake target: itlib-test-atomic_shared_ptr_storage-20
+Config: test-atomic_shared_ptr_storage-20 {
+    Test: true
+    Run: true
+    Version: -std=c++20
+    win: Output: .\build\HelpMake\tests\test-atomic_shared_ptr_storage-20
+    !win: Output: ./build/HelpMake/tests/test-atomic_shared_ptr_storage-20
+    InputFiles {
+        test/doctest_main.cpp
+        test/t-atomic_shared_ptr_storage-20.cpp
+    }
+}
+
+# CMake target: itlib-test-generator-20
+Config: test-generator-20 {
+    Test: true
+    Run: true
+    Version: -std=c++20
+    win: Output: .\build\HelpMake\tests\test-generator-20
+    !win: Output: ./build/HelpMake/tests/test-generator-20
+    InputFiles {
+        test/doctest_main.cpp
+        test/t-generator-20.cpp
+    }
+}
+
+# CMake target: itlib-test-itlib-20
+Config: test-itlib-20 {
+    Test: true
+    Run: true
+    Version: -std=c++20
+    win: Output: .\build\HelpMake\tests\test-itlib-20
+    !win: Output: ./build/HelpMake/tests/test-itlib-20
+    InputFiles {
+        test/doctest_main.cpp
+        test/t-itlib-20.cpp
+    }
+}
+
+# CMake target: itlib-test-opt_ref_buffer-20
+Config: test-opt_ref_buffer-20 {
+    Test: true
+    Run: true
+    Version: -std=c++20
+    win: Output: .\build\HelpMake\tests\test-opt_ref_buffer-20
+    !win: Output: ./build/HelpMake/tests/test-opt_ref_buffer-20
+    InputFiles {
+        test/doctest_main.cpp
+        test/t-opt_ref_buffer-20.cpp
+    }
+}
+
+# CMake target: itlib-test-pmr_allocator-20
+Config: test-pmr_allocator-20 {
+    Test: true
+    Run: true
+    Version: -std=c++20
+    win: Output: .\build\HelpMake\tests\test-pmr_allocator-20
+    !win: Output: ./build/HelpMake/tests/test-pmr_allocator-20
+    InputFiles {
+        test/doctest_main.cpp
+        test/t-pmr_allocator-20.cpp
+    }
+}
+
+# CMake target: itlib-test-transparent_umap-20
+Config: test-transparent_umap-20 {
+    Test: true
+    Run: true
+    Version: -std=c++20
+    win: Output: .\build\HelpMake\tests\test-transparent_umap-20
+    !win: Output: ./build/HelpMake/tests/test-transparent_umap-20
+    InputFiles {
+        test/doctest_main.cpp
+        test/t-transparent_umap-20.cpp
+    }
+}
+
+# CMake target: itlib-test-type_traits-20
+Config: test-type_traits-20 {
+    Test: true
+    Run: true
+    Version: -std=c++20
+    win: Output: .\build\HelpMake\tests\test-type_traits-20
+    !win: Output: ./build/HelpMake/tests/test-type_traits-20
+    InputFiles {
+        test/doctest_main.cpp
+        test/t-type_traits-20.cpp
+    }
+}
+
+# CMake target: itlib-test-utility-20
+Config: test-utility-20 {
+    Test: true
+    Run: true
+    Version: -std=c++20
+    win: Output: .\build\HelpMake\tests\test-utility-20
+    !win: Output: ./build/HelpMake/tests/test-utility-20
+    InputFiles {
+        test/doctest_main.cpp
+        test/t-utility-20.cpp
+    }
+}

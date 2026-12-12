@@ -3,6 +3,8 @@
 //
 #include <doctest/doctest.h>
 
+#include <string>
+
 #include <itlib/strutil.hpp>
 
 TEST_SUITE_BEGIN("strutil");
@@ -48,6 +50,34 @@ TEST_CASE("starts/ends_with")
     CHECK(!ends_with(x, "start_123_endz"));
     CHECK(!ends_with(x, "start_123_enddd"));
     CHECK(!ends_with(x, "atart_123_end"));
+}
+
+TEST_CASE("contains")
+{
+    std::string_view x = "start_123_end";
+    CHECK(contains(x, ""));
+    CHECK(contains(x, "start"));
+    CHECK(contains(x, "123"));
+    CHECK(contains(x, x));
+    CHECK(contains(x, '1'));
+    CHECK(!contains(x, "missing"));
+    CHECK(!contains(x, 'z'));
+    CHECK(contains(std::string_view{}, ""));
+    CHECK(!contains(std::string_view{}, 'a'));
+}
+
+TEST_CASE("trim")
+{
+    CHECK(trim(" \tvalue\r\n") == "value");
+    CHECK(trim("value") == "value");
+    CHECK(trim("  inner space  ") == "inner space");
+    CHECK(trim("").empty());
+    CHECK(trim(" \t\n\r\f\v").empty());
+
+    std::string text = " \tfrom std::string \r\n";
+    const auto view = trim(text);
+    CHECK(view == "from std::string");
+    CHECK(view.data() == text.data() + 2);
 }
 
 TEST_CASE("remove_prefix/suffix_all")
